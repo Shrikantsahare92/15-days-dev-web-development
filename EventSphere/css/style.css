@@ -227,3 +227,142 @@ footer small { width: 100%; color: var(--violet); }
     width: 100%;
   }
 }
+/* EventSphere Blue Background + Premium Cards */
+
+body {
+  background:
+    radial-gradient(ellipse at top left, #147bb4 0%, transparent 45%),
+    linear-gradient(135deg, #064675, #075B96, #086ba5);
+  color: #ffffff;
+}
+
+/* Premium pearl-white event cards */
+#events .card {
+  background: linear-gradient(145deg, #f7faff, #e8f0f8);
+  color: #172b45;
+  border: 1px solid rgba(255,255,255,0.75);
+  box-shadow: 0 12px 28px rgba(0,25,55,0.22);
+}
+
+#events .card h3,
+#events .card p,
+#events .card .time,
+#events .card .venue {
+  color: #172b45;
+}
+
+#events .card .category {
+  color: #075B96;
+}
+/* Registration Form - Refined Original Design */
+
+form {
+  background: #ad96df;
+  color: #20182f;
+  border: 2px solid #20182f;
+  border-radius: 20px;
+}
+
+form h2,
+form p,
+form label {
+  color: #20182f;
+}
+
+form select {
+  background: #ffffff;
+  color: #20182f;
+  border: 2px solid #20182f;
+  font-weight: 600;
+}
+
+form select option {
+  background: #ffffff;
+  color: #20182f;
+}
+
+/* Dark and clearly visible registration button */
+
+form .button {
+  background: #20182f;
+  color: #ffffff;
+  border: 2px solid #20182f;
+}
+
+form .button:hover {
+  background: #39216e;
+  color: #ffffff;
+}
+
+/* Restore original Search and Filter panel */
+
+.event-controls {
+  background: #eee7ff;
+  color: #20182f;
+  border: 2px solid #20182f;
+}
+
+.event-controls label {
+  color: #20182f;
+}
+
+.event-controls input,
+.event-controls select {
+  background: #ffffff;
+  color: #20182f;
+  border: 2px solid #20182f;
+}
+
+.event-controls select option {
+  background: #ffffff;
+  color: #20182f;
+}
+
+#event-count {
+  color: #e6e4ff;
+}
+/* Restore original Clear Filters button */
+
+#clear-filters {
+  background: #20182f;
+  color: #ffffff;
+  border: 2px solid #20182f;
+  border-radius: 40px;
+}
+
+#clear-filters:hover {
+  background: #e0ff64;
+  color: #20182f;
+  transform: translateY(-3px);
+}
+/* Transparent Navigation Bar */
+
+header {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+/* Restore Purple-Blue Footer */
+footer {
+  background: linear-gradient(110deg, #39216e, #293e80, #155b82);
+  color: #ffffff;
+  border-top: 1px solid rgba(190, 180, 255, 0.2);
+}
+
+footer p,
+footer a {
+  color: #ffffff;
+}
+/* Restore Previous Hero Card Design */
+.hero {
+  background: linear-gradient(115deg, #30205f, #214779, #25346d);
+  color: #ffffff;
+  border: 1px solid rgba(190, 180, 255, 0.2);
+  border-radius: 22px;
+  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.2);
+}
+
+.hero h1,
+.hero p {
+  color: #ffffff;
+}
