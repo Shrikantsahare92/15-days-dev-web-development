@@ -456,3 +456,37 @@ button {
         width: 100%;
     }
 }
+
+
+/* Price range filter */
+.price-filter {
+    display: grid;
+    grid-template-columns: 1fr 1fr auto;
+    gap: 8px 10px;
+    align-items: end;
+    margin-top: 14px;
+}
+
+.price-filter label {
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.price-filter input {
+    min-width: 0;
+    margin-top: 0;
+}
+
+.price-filter button {
+    min-height: 42px;
+}
+
+@media (max-width: 480px) {
+    .price-filter {
+        grid-template-columns: 1fr;
+    }
+
+    .price-filter button {
+        width: 100%;
+    }
+}
