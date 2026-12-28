@@ -343,3 +343,19 @@ Prepared for the JIT ACM student developer community. All SVG artwork in this fo
 - Browser console checked after reload; no red errors were observed.
 
 **Note:** These results are from manual testing of the local application.
+
+## Additional Filter Testing Report
+
+**Testing method:** Manual testing in the local browser.
+
+| Test | Observed result |
+|---|---|
+| Search for `xyz123` | No matching venues found. The message "No venues found. Try another name, location, category, price range or guest count." appeared. |
+| Select Nagpur location | Slate Forum and Marigold Green appeared. |
+| Set minimum and maximum price to ₹85,000 | Ivory Court appeared. |
+| Set minimum price to ₹90,000 and maximum price to ₹85,000 | After a hard refresh (`Ctrl+Shift+R`), the invalid price-range message appeared. |
+| Clear Price Filter | Price inputs were cleared and venues reappeared. |
+| Set guest capacity to 351 | Ivory Court was not displayed; 3 venues were shown. |
+| Clear Capacity Filter | The capacity filter was cleared. |
+
+**Note:** During invalid price-range testing, stale results appeared initially. After a hard refresh, the invalid-range message appeared.
