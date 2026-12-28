@@ -33,6 +33,11 @@ Make daily rates easy to compare and prevent conflicting local reservations.
 - Helpful messages for invalid filter values and no matching venues
 - Date, event type, guest and rental inputs with a live quote
 - Local confirmations, conflict detection and booking history
+- Add and remove favourite venues using dedicated buttons on venue cards
+- Switch between All Venues and Favourites views
+- Save favourite selections in LocalStorage and restore them after refresh
+- Combine the Favourites view with existing venue filters
+- Show helpful empty-state messages when no favourite venues are available
 
 
 ## Technology stack
@@ -62,7 +67,7 @@ VenueBook/
 
 - `index.html` defines the controls and the reservation summary.
 - `style.css` sets typography, spacing, colors, responsive breakpoints and search, location, price and capacity filter layouts.
-- `script.js` handles venue search, category, location, price and guest capacity filtering, rental dates and booking validation.
+- `script.js` handles venue search, category, location, price and guest capacity filtering, favourite venues, rental dates and booking validation.
 - `data.js` supplies local listing objects before the main script runs.
 - `assets/` contains the tab icon and local listing illustrations.
 - `README.md` explains usage and testing. `CONTRIBUTING.md` covers proposed work and review.
@@ -186,7 +191,6 @@ Multiple features, fixes, design improvements, performance changes and documenta
 
 - **Advanced sorting** — Rank venues by cost and capacity together.
 - **Interactive availability calendar** — Distinguish reserved dates from open periods for a hall.
-- **Favourite venues** — Collect preferred venues in a shortlist.
 - **Venue comparison** — Review rates and facilities side by side.
 - **Booking cancellation** — Release occupied dates after confirming cancellation.
 - **Booking modification** — Correct guest counts while respecting capacity.
@@ -260,6 +264,19 @@ Multiple features, fixes, design improvements, performance changes and documenta
 - Enter 0, a negative value and a decimal value; verify the validation message.
 - Select Clear Capacity Filter and verify that all eligible venues return while other active filters remain unchanged.
 - Combine capacity filtering with venue-name search, location, category and price filters; verify that all filters work together.
+
+### Favourite venues tests
+
+- Add a venue to favourites and verify its button shows the active state.
+- Remove a venue from favourites and verify the state is updated.
+- Switch between All Venues and Favourites views.
+- Refresh the page and verify favourite selections persist.
+- Verify the Favourites view works with existing venue filters.
+- Remove the last favourite and verify the empty-state message appears.
+- Switch back to All Venues and verify the venue listing works normally.
+- Confirm that existing booking functionality remains operational.
+
+Favourite selections are stored locally using the `venuebook.favourites.v1` LocalStorage key.
 
 ### Booking regression tests
 
