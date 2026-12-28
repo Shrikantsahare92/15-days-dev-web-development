@@ -2,7 +2,8 @@
     --ink: #183d32;
     --accent: #225341;
     --bg: #faf7ef;
-    --tint: #eee5d1
+    --tint: #eee5d1;
+    --line: #d8d2c4;
 }
 
 * {
@@ -579,4 +580,79 @@ button {
 .card .favourite-button:focus-visible {
     outline: 3px solid #327fd6;
     outline-offset: 3px;
+}
+
+/* Contact Section */
+.contact-section {
+  margin-top: 32px;
+  padding: 28px;
+  scroll-margin-top: 90px;
+}
+
+.contact-section h2 {
+  margin-top: 0;
+}
+
+.contact-section p {
+  line-height: 1.7;
+}
+
+.contact-section a {
+  display: inline-block;
+  margin-top: 8px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.contact-section a:hover {
+  text-decoration: underline;
+}
+
+/* Responsive Footer */
+.site-footer {
+  margin-top: 40px;
+  padding: 24px 0;
+  border-top: 1px solid var(--line);
+}
+
+.site-footer .wrap {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.site-footer p {
+  margin: 0;
+  line-height: 1.6;
+}
+
+.site-footer a {
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.site-footer a:hover {
+  text-decoration: underline;
+}
+
+/* Keyboard Accessibility */
+.contact-section a:focus-visible,
+.site-footer a:focus-visible {
+  outline: 3px solid currentColor;
+  outline-offset: 4px;
+  border-radius: 3px;
+}
+
+/* Mobile Layout */
+@media (max-width: 600px) {
+  .contact-section {
+    padding: 20px;
+  }
+
+  .site-footer .wrap {
+    flex-direction: column;
+    align-items: flex-start;
+  }
 }

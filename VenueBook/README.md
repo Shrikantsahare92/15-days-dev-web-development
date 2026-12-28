@@ -38,6 +38,8 @@ Make daily rates easy to compare and prevent conflicting local reservations.
 - Save favourite selections in LocalStorage and restore them after refresh
 - Combine the Favourites view with existing venue filters
 - Show helpful empty-state messages when no favourite venues are available
+- Contact section with project information and a link to the official challenge repository
+- Responsive footer with project attribution and repository link
 
 
 ## Technology stack
@@ -283,6 +285,14 @@ Favourite selections are stored locally using the `venuebook.favourites.v1` Loca
 - Try 351 guests at Ivory Court and expect rejection.
 - Book three days for 100 guests at Ivory Court and verify ₹2,55,000 after reload.
 - Try starting another rental on the third day. Expect a conflict. Starting on the fourth day should work.
+
+### Contact and footer tests
+
+- Select Contact in the navigation and verify that the page moves to the Contact section.
+- Open the repository link and verify that it points to the official JIT ACM challenge repository.
+- Verify that the footer displays VenueBook project attribution and the repository link.
+- Check the Contact section and footer at 320px, 768px and 1366px widths.
+- Use Tab to navigate to the Contact and footer links, then press Enter to activate them.
 
 Repeat the workflow offline and at mobile, tablet and desktop widths (320px, 768px and 1366px). Check keyboard focus, readable text, local assets and the browser console.
 
