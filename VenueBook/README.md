@@ -16,7 +16,6 @@ Organizers need to compare capacity, facilities and rental cost before selecting
 
 Make daily rates easy to compare and prevent conflicting local reservations.
 
-
 ## Existing features
 
 - Featured venue, category grid and facility lists
@@ -28,7 +27,10 @@ Make daily rates easy to compare and prevent conflicting local reservations.
 - Minimum and maximum daily rental price filters using existing daily rates
 - Clear Price Filter resets both price inputs while preserving other active filters
 - Price filtering works together with venue-name search, location and category filters
-- Helpful messages for invalid price ranges and no matching venues
+- Expected guest capacity filter displays only venues that can accommodate the entered guest count
+- Clear Capacity Filter resets the capacity input while preserving other active filters
+- Capacity filtering works together with venue-name search, location, price and category filters
+- Helpful messages for invalid filter values and no matching venues
 - Date, event type, guest and rental inputs with a live quote
 - Local confirmations, conflict detection and booking history
 
@@ -59,8 +61,8 @@ VenueBook/
 ## File descriptions
 
 - `index.html` defines the controls and the reservation summary.
-- `style.css` sets typography, spacing, colors, responsive breakpoints and search, location and price filter layouts.
-- `script.js` handles venue search, category, location and price filtering, rental dates and booking validation.
+- `style.css` sets typography, spacing, colors, responsive breakpoints and search, location, price and capacity filter layouts.
+- `script.js` handles venue search, category, location, price and guest capacity filtering, rental dates and booking validation.
 - `data.js` supplies local listing objects before the main script runs.
 - `assets/` contains the tab icon and local listing illustrations.
 - `README.md` explains usage and testing. `CONTRIBUTING.md` covers proposed work and review.
@@ -176,13 +178,12 @@ This simulation makes no real reservations or payments. Storage is local to a br
 
 ## Future enhancements
 
-Add capacity-based filtering, advanced sorting and improved venue comparison tools.
+Add advanced sorting and improved venue comparison tools.
 
 ## Contribution opportunities
 
 Multiple features, fixes, design improvements, performance changes and documentation updates are welcome. You can also propose ideas beyond this list.
 
-- **Capacity-based filtering** — Hide venues too small for a specified party.
 - **Advanced sorting** — Rank venues by cost and capacity together.
 - **Interactive availability calendar** — Distinguish reserved dates from open periods for a hall.
 - **Favourite venues** — Collect preferred venues in a shortlist.
@@ -249,6 +250,16 @@ Multiple features, fixes, design improvements, performance changes and documenta
 - Search `olive` while Nagpur is selected and verify the helpful no-results message.
 - Clear the search while Nagpur is selected and verify that both Nagpur venues return.
 - Change the location while a category filter is active and verify that both filters work together.
+
+### Guest capacity filter tests
+
+- Leave the capacity input empty and verify that all 12 venues appear when no other filters are active.
+- Enter 200 and verify that Ivory Court, Clay Pavilion, Rose Arcade, Marigold Green, Harbour Hall and Loom House appear.
+- Enter 350 and verify that Ivory Court, Clay Pavilion, Rose Arcade and Loom House appear.
+- Enter 700 and verify the helpful no-results message.
+- Enter 0, a negative value and a decimal value; verify the validation message.
+- Select Clear Capacity Filter and verify that all eligible venues return while other active filters remain unchanged.
+- Combine capacity filtering with venue-name search, location, category and price filters; verify that all filters work together.
 
 ### Booking regression tests
 

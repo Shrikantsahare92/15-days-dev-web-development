@@ -149,6 +149,8 @@ let activeCategory = 'All';
 const locationFilter = byId('location-filter');
 const minPriceInput = byId('min-price');
 const maxPriceInput = byId('max-price');
+const capacityInput = byId('capacity-filter');
+const clearCapacityButton = byId('clear-capacity');
 const locations = [...new Set(venues.map(item => item.location))]
     .sort((a, b) => a.localeCompare(b));
 
@@ -161,6 +163,7 @@ for (const location of locations) {
 function renderVenues() {
     const query = byId('venue-search').value.trim().toLowerCase();
     const activeLocation = locationFilter.value;
+
     const minPrice = minPriceInput.value === ''
         ? 0
         : Number(minPriceInput.value);
@@ -168,6 +171,19 @@ function renderVenues() {
     const maxPrice = maxPriceInput.value === ''
         ? Infinity
         : Number(maxPriceInput.value);
+
+    const capacityValue = capacityInput.value;
+    const expectedGuests = capacityValue === ''
+        ? null
+        : capacityInput.valueAsNumber;
+
+    if (capacityValue !== '' &&
+        (!Number.isSafeInteger(expectedGuests) || expectedGuests < 1)) {
+        byId('cards').replaceChildren();
+        byId('search-status').textContent =
+            'Enter a positive whole number of guests.';
+        return;
+    }
 
     if (minPrice > maxPrice) {
         byId('cards').replaceChildren();
@@ -179,6 +195,7 @@ function renderVenues() {
     for (const button of byId('filters').children) {
         button.setAttribute('aria-pressed', button.textContent === activeCategory);
     }
+
     const grid = byId('cards');
     grid.replaceChildren();
 
@@ -189,12 +206,23 @@ function renderVenues() {
             activeCategory === 'All' || item.category === activeCategory;
 
         const nameMatch = item.name.toLowerCase().includes(query);
+
         const locationMatch =
             activeLocation === 'All' || item.location === activeLocation;
+
         const priceMatch =
             item.dailyPrice >= minPrice && item.dailyPrice <= maxPrice;
 
-        if (!categoryMatch || !nameMatch || !locationMatch || !priceMatch) continue;
+        const capacityMatch =
+            expectedGuests === null || item.capacity >= expectedGuests;
+
+        if (
+            !categoryMatch ||
+            !nameMatch ||
+            !locationMatch ||
+            !priceMatch ||
+            !capacityMatch
+        ) continue;
 
         count++;
 
@@ -218,7 +246,7 @@ function renderVenues() {
     }
 
     byId('search-status').textContent = count === 0
-        ? 'No venues found. Try another name, location, category or price range.'
+        ? 'No venues found. Try another name, location, category, price range or guest count.'
         : `Showing ${count} venue(s).`;
 }
 function filter(category) {
@@ -237,6 +265,7 @@ byId('venue-search').addEventListener('input', renderVenues);
 locationFilter.addEventListener('change', renderVenues);
 minPriceInput.addEventListener('input', renderVenues);
 maxPriceInput.addEventListener('input', renderVenues);
+capacityInput.addEventListener('input', renderVenues);
 
 byId('clear-search').onclick = () => {
     byId('venue-search').value = '';
@@ -249,6 +278,12 @@ byId('clear-price').onclick = () => {
     maxPriceInput.value = '';
     renderVenues();
     minPriceInput.focus();
+};
+
+clearCapacityButton.onclick = () => {
+    capacityInput.value = '';
+    renderVenues();
+    capacityInput.focus();
 };
 
 byId('open').onclick = () => describe(venues[0])
