@@ -150,6 +150,7 @@ const locationFilter = byId('location-filter');
 const minPriceInput = byId('min-price');
 const maxPriceInput = byId('max-price');
 const capacityInput = byId('capacity-filter');
+const sortSelect = byId('sort-by');
 const clearCapacityButton = byId('clear-capacity');
 const locations = [...new Set(venues.map(item => item.location))]
     .sort((a, b) => a.localeCompare(b));
@@ -199,9 +200,7 @@ function renderVenues() {
     const grid = byId('cards');
     grid.replaceChildren();
 
-    let count = 0;
-
-    for (const item of venues) {
+    const filteredVenues = venues.filter(item => {
         const categoryMatch =
             activeCategory === 'All' || item.category === activeCategory;
 
@@ -216,16 +215,31 @@ function renderVenues() {
         const capacityMatch =
             expectedGuests === null || item.capacity >= expectedGuests;
 
-        if (
-            !categoryMatch ||
-            !nameMatch ||
-            !locationMatch ||
-            !priceMatch ||
-            !capacityMatch
-        ) continue;
+        return categoryMatch &&
+            nameMatch &&
+            locationMatch &&
+            priceMatch &&
+            capacityMatch;
+    });
 
-        count++;
+    const sortValue = sortSelect.value;
 
+    const sortFunctions = {
+        'name-asc': (a, b) => a.name.localeCompare(b.name),
+        'name-desc': (a, b) => b.name.localeCompare(a.name),
+        'price-asc': (a, b) => a.dailyPrice - b.dailyPrice,
+        'price-desc': (a, b) => b.dailyPrice - a.dailyPrice,
+        'capacity-asc': (a, b) => a.capacity - b.capacity,
+        'capacity-desc': (a, b) => b.capacity - a.capacity
+    };
+
+    const sortedVenues = sortValue === 'default'
+        ? filteredVenues
+        : [...filteredVenues].sort(sortFunctions[sortValue]);
+
+    const count = sortedVenues.length;
+
+    for (const item of sortedVenues) {
         const card = element('article');
         card.className = 'card';
 
@@ -266,6 +280,7 @@ locationFilter.addEventListener('change', renderVenues);
 minPriceInput.addEventListener('input', renderVenues);
 maxPriceInput.addEventListener('input', renderVenues);
 capacityInput.addEventListener('input', renderVenues);
+sortSelect.addEventListener('change', renderVenues);
 
 byId('clear-search').onclick = () => {
     byId('venue-search').value = '';
