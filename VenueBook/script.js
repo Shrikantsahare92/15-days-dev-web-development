@@ -146,8 +146,19 @@ function describe(item) {
 
 let activeCategory = 'All';
 
+const locationFilter = byId('location-filter');
+const locations = [...new Set(venues.map(item => item.location))]
+    .sort((a, b) => a.localeCompare(b));
+
+for (const location of locations) {
+    const option = element('option', location);
+    option.value = location;
+    locationFilter.append(option);
+}
+
 function renderVenues() {
     const query = byId('venue-search').value.trim().toLowerCase();
+    const activeLocation = locationFilter.value;
 
     for (const button of byId('filters').children) {
         button.setAttribute('aria-pressed', button.textContent === activeCategory);
@@ -163,8 +174,10 @@ function renderVenues() {
             activeCategory === 'All' || item.category === activeCategory;
 
         const nameMatch = item.name.toLowerCase().includes(query);
+        const locationMatch =
+            activeLocation === 'All' || item.location === activeLocation;
 
-        if (!categoryMatch || !nameMatch) continue;
+        if (!categoryMatch || !nameMatch || !locationMatch) continue;
 
         count++;
 
@@ -188,10 +201,9 @@ function renderVenues() {
     }
 
     byId('search-status').textContent = count === 0
-        ? 'No venues found. Try another name or clear the search.'
+        ? 'No venues found. Try another name, location or category.'
         : `Showing ${count} venue(s).`;
 }
-
 function filter(category) {
     activeCategory = category;
     renderVenues();
@@ -205,6 +217,7 @@ byId('close').onclick = () => byId('details').close()
 filter('All')
 
 byId('venue-search').addEventListener('input', renderVenues);
+locationFilter.addEventListener('change', renderVenues);
 
 byId('clear-search').onclick = () => {
     byId('venue-search').value = '';

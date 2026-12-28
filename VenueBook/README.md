@@ -20,6 +20,9 @@ Make daily rates easy to compare and prevent conflicting local reservations.
 
 - Featured venue, category grid and facility lists
 - Venue search by name with case-insensitive partial matching
+- Location dropdown populated from available venue cities
+- Location filtering works together with category filters and venue-name search
+- All Locations resets the city filter
 - Search works together with category filters and includes a clear option
 - Helpful message when no matching venues are found
 - Date, event type, guest and rental inputs with a live quote
@@ -168,13 +171,12 @@ This simulation makes no real reservations or payments. Storage is local to a br
 
 ## Future enhancements
 
-Browse venues in a selected city. Find rentals within a daily rate range. Add price, capacity and sorting controls. These are proposed extensions.
+Find rentals within a daily rate range. Add price, capacity and sorting controls. These are proposed extensions.
 
 ## Contribution opportunities
 
 Multiple features, fixes, design improvements, performance changes and documentation updates are welcome. You can also propose ideas beyond this list.
 
-- **Location-based filtering** — Browse venues in a selected city.
 - **Price range filtering** — Find rentals within a daily rate range.
 - **Capacity-based filtering** — Hide venues too small for a specified party.
 - **Advanced sorting** — Rank venues by cost and capacity together.
@@ -222,6 +224,16 @@ Multiple features, fixes, design improvements, performance changes and documenta
 - Clear the search and verify that all venues in the selected category return.
 - Search for a venue while a category filter is active and verify that both filters work together.
 
+### Location filter tests
+
+- Select Nagpur and verify that Slate Forum and Marigold Green appear.
+- Select Pune and verify that Olive Terrace and Amber Studio appear.
+- Select All Locations and verify that all 12 venues return.
+- Combine Nagpur with Conference halls and verify that only Slate Forum appears.
+- Combine Nagpur with the search term `marigold` and verify that Marigold Green appears.
+- Search `olive` while Nagpur is selected and verify the helpful no-results message.
+- Clear the search while Nagpur is selected and verify that both Nagpur venues return.
+- Change the location while a category filter is active and verify that both filters work together.
 ### Booking regression tests
 
 - Try 351 guests at Ivory Court and expect rejection.
