@@ -525,3 +525,58 @@ button {
         width: 100%;
     }
 }
+
+/* Favourite venues view toggle */
+.view-toggle {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin: 24px 0 18px;
+    flex-wrap: wrap;
+}
+
+.view-toggle button {
+    min-width: 130px;
+    padding: 10px 20px;
+    border: 1px solid var(--accent);
+    background: white;
+    color: var(--accent);
+}
+
+.view-toggle button[aria-pressed="true"] {
+    background: var(--accent);
+    color: white;
+}
+
+.view-toggle button:focus-visible {
+    outline: 3px solid #327fd6;
+    outline-offset: 3px;
+}
+
+@media (max-width: 480px) {
+    .view-toggle button {
+        flex: 1;
+    }
+}
+
+/* Favourite venue button */
+.card .favourite-button {
+    width: 100%;
+    margin-top: 0;
+    margin-bottom: 12px;
+    padding: 8px 10px;
+    border: 1px solid var(--accent);
+    background: var(--tint);
+    color: var(--ink);
+    text-align: center;
+}
+
+.card .favourite-button[aria-pressed="true"] {
+    background: var(--accent);
+    color: white;
+}
+
+.card .favourite-button:focus-visible {
+    outline: 3px solid #327fd6;
+    outline-offset: 3px;
+}
