@@ -309,3 +309,37 @@ Keep examples fictional and omit credentials, local browser data and unrelated f
 ## Acknowledgements and asset attribution
 
 Prepared for the JIT ACM student developer community. All SVG artwork in this folder is original project artwork. No external image or font service is required.
+
+## Guest Capacity Filter — Testing Report
+
+**Testing method:** Manual browser testing using the local VenueBook application.
+
+### Functional tests
+
+| Test | Expected result | Observed result |
+|---|---|---|
+| No capacity filter | All 12 venues displayed | 12 venues displayed |
+| Enter 200 guests | Only venues with sufficient capacity | 6 venues displayed |
+| Enter 350 guests | Only venues with sufficient capacity | 4 venues displayed, including Ivory Court |
+| Enter 700 guests | Helpful no-results message | Correct message displayed |
+| Clear capacity filter | Restore matching venues | All 12 venues restored |
+| Clear capacity with location active | Preserve other active filters | Location filter remained active |
+| Enter 0, -5 or 10.5 | Reject invalid guest count | Validation message displayed |
+| Combine category and capacity | Apply both filters together | Correct filtered results displayed |
+
+### Booking regression tests
+
+| Test | Expected result | Observed result |
+|---|---|---|
+| 351 guests at Ivory Court | Reject booking above venue capacity | Booking rejected |
+| 100 guests for 3 days at Ivory Court | Total of ₹2,55,000 | Correct total displayed |
+| Reload after booking | Retain saved booking | Booking remained available |
+| Conflicting booking on the same dates | Reject conflicting reservation | Booking rejected |
+
+### Responsive and browser checks
+
+- Tested viewport widths: 320px, 768px and 1366px.
+- Responsive layout checked at all three widths.
+- Browser console checked after reload; no red errors were observed.
+
+**Note:** These results are from manual testing of the local application.
