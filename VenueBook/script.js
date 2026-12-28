@@ -147,6 +147,8 @@ function describe(item) {
 let activeCategory = 'All';
 
 const locationFilter = byId('location-filter');
+const minPriceInput = byId('min-price');
+const maxPriceInput = byId('max-price');
 const locations = [...new Set(venues.map(item => item.location))]
     .sort((a, b) => a.localeCompare(b));
 
@@ -159,11 +161,24 @@ for (const location of locations) {
 function renderVenues() {
     const query = byId('venue-search').value.trim().toLowerCase();
     const activeLocation = locationFilter.value;
+    const minPrice = minPriceInput.value === ''
+        ? 0
+        : Number(minPriceInput.value);
+
+    const maxPrice = maxPriceInput.value === ''
+        ? Infinity
+        : Number(maxPriceInput.value);
+
+    if (minPrice > maxPrice) {
+        byId('cards').replaceChildren();
+        byId('search-status').textContent =
+            'Minimum price cannot be greater than maximum price.';
+        return;
+    }
 
     for (const button of byId('filters').children) {
         button.setAttribute('aria-pressed', button.textContent === activeCategory);
     }
-
     const grid = byId('cards');
     grid.replaceChildren();
 
@@ -176,8 +191,10 @@ function renderVenues() {
         const nameMatch = item.name.toLowerCase().includes(query);
         const locationMatch =
             activeLocation === 'All' || item.location === activeLocation;
+        const priceMatch =
+            item.dailyPrice >= minPrice && item.dailyPrice <= maxPrice;
 
-        if (!categoryMatch || !nameMatch || !locationMatch) continue;
+        if (!categoryMatch || !nameMatch || !locationMatch || !priceMatch) continue;
 
         count++;
 
@@ -201,7 +218,7 @@ function renderVenues() {
     }
 
     byId('search-status').textContent = count === 0
-        ? 'No venues found. Try another name, location or category.'
+        ? 'No venues found. Try another name, location, category or price range.'
         : `Showing ${count} venue(s).`;
 }
 function filter(category) {
@@ -218,11 +235,20 @@ filter('All')
 
 byId('venue-search').addEventListener('input', renderVenues);
 locationFilter.addEventListener('change', renderVenues);
+minPriceInput.addEventListener('input', renderVenues);
+maxPriceInput.addEventListener('input', renderVenues);
 
 byId('clear-search').onclick = () => {
     byId('venue-search').value = '';
     renderVenues();
     byId('venue-search').focus();
+};
+
+byId('clear-price').onclick = () => {
+    minPriceInput.value = '';
+    maxPriceInput.value = '';
+    renderVenues();
+    minPriceInput.focus();
 };
 
 byId('open').onclick = () => describe(venues[0])
