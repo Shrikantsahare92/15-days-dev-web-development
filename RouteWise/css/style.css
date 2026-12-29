@@ -251,3 +251,72 @@ footer { border-top: 1px solid var(--line); padding: 22px 0; }
   line-height: 1.8;
   color: var(--muted);
 }
+
+
+/* Smart Route Finder */
+.route-finder {
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: clamp(18px, 3vw, 30px);
+  margin: 34px 0;
+}
+
+.route-finder > p {
+  color: #526876;
+  margin-top: 6px;
+  max-width: 600px;
+}
+
+#route-finder-form {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0 18px;
+  max-width: 760px;
+}
+
+#route-finder-form label {
+  margin-top: 20px;
+}
+
+#smart-stop,
+#desired-arrival {
+  width: 100%;
+  min-width: 0;
+  padding: 11px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: white;
+  color: var(--ink);
+  font: inherit;
+}
+
+.find-button {
+  grid-column: 1 / -1;
+  display: block;
+  margin-top: 20px;
+  background: var(--green);
+  color: white;
+  text-align: center;
+  justify-self: start;
+  min-width: 160px;
+}
+
+.find-button:hover {
+  background: var(--ink);
+  border-color: var(--ink);
+}
+
+#route-finder-results {
+  margin-top: 22px;
+}
+
+@media (max-width: 540px) {
+  #route-finder-form {
+    grid-template-columns: 1fr;
+  }
+
+  .find-button {
+    width: 100%;
+  }
+}

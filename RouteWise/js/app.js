@@ -3,6 +3,10 @@ const pickup = document.querySelector('#pickup');
 const stopList = document.querySelector('#stops');
 const compareStop = document.querySelector('#compare-stop');
 const comparisonResults = document.querySelector('#comparison-results');
+const smartStop = document.querySelector('#smart-stop');
+const desiredArrival = document.querySelector('#desired-arrival');
+const routeFinderForm = document.querySelector('#route-finder-form');
+const routeFinderResults = document.querySelector('#route-finder-results');
 let currentRoute = routes[0];
 
 // This timetable contains morning services only.
@@ -129,6 +133,119 @@ function renderComparison() {
   }
 }
 
+
+// Load all available pickup stops into the Smart Route Finder.
+function buildSmartStopOptions() {
+  const stopNames = new Set();
+
+  for (const route of routes) {
+    for (const [name] of route.stops.slice(0, -1)) {
+      stopNames.add(name);
+    }
+  }
+
+  for (const name of [...stopNames].sort()) {
+    smartStop.add(new Option(name, name));
+  }
+}
+
+// Find routes that can reach campus by the preferred arrival time.
+function getSuitableRoutes(stopName, targetTime) {
+  const matches = [];
+
+  for (const route of routes) {
+    const pickupStop = route.stops.find(
+      ([name], index) =>
+        index < route.stops.length - 1 && name === stopName
+    );
+
+    if (!pickupStop) {
+      continue;
+    }
+
+    const pickupTime = route.departure + pickupStop[1];
+    const arrivalTime =
+      route.departure + route.stops[route.stops.length - 1][1];
+    const duration = arrivalTime - pickupTime;
+
+    if (arrivalTime <= targetTime) {
+      matches.push({
+        route,
+        pickupTime,
+        arrivalTime,
+        duration
+      });
+    }
+  }
+
+  // Prefer the arrival closest to the requested time.
+  return matches.sort(
+    (a, b) =>
+      b.arrivalTime - a.arrivalTime ||
+      a.duration - b.duration
+  );
+}
+
+// Display the recommended bus options.
+function renderRouteFinderResults(matches, stopName, targetTime) {
+  routeFinderResults.replaceChildren();
+
+  if (matches.length === 0) {
+    const message = document.createElement('p');
+    message.textContent =
+      'No scheduled bus from ' + stopName +
+      ' can reach campus by ' + clock(targetTime) +
+      ' AM. Please choose a later arrival time.';
+    routeFinderResults.append(message);
+    return;
+  }
+
+  const heading = document.createElement('h3');
+  heading.textContent = 'Recommended bus options';
+  routeFinderResults.append(heading);
+
+  matches.forEach((match, index) => {
+    const card = document.createElement('article');
+    card.className = 'comparison-card';
+
+    const title = document.createElement('h3');
+    title.textContent =
+      match.route.code + ' · ' + match.route.name +
+      (index === 0 ? ' · Best match' : '');
+
+    const details = document.createElement('p');
+    details.textContent =
+      'Pickup: ' + clock(match.pickupTime) + ' AM' +
+      ' · Campus arrival: ' + clock(match.arrivalTime) + ' AM' +
+      ' · Journey: ' + match.duration + ' min';
+
+    card.append(title, details);
+    routeFinderResults.append(card);
+  });
+}
+
+// Handle the Smart Route Finder form.
+function findSmartRoute(event) {
+  event.preventDefault();
+
+  const stopName = smartStop.value;
+  const timeValue = desiredArrival.value;
+
+  if (!stopName || !timeValue) {
+    routeFinderResults.textContent =
+      'Please select a pickup stop and arrival time.';
+    return;
+  }
+
+  const [hours, minutes] = timeValue.split(':').map(Number);
+  const targetTime = hours * 60 + minutes;
+
+  const matches = getSuitableRoutes(stopName, targetTime);
+
+  renderRouteFinderResults(matches, stopName, targetTime);
+}
+
+
 function buildRouteList() {
   for (const route of routes) {
     const button = document.createElement('button');
@@ -149,7 +266,9 @@ function buildRouteList() {
 buildRouteList();
 pickup.addEventListener('change', updateTrip);
 compareStop.addEventListener('change', renderComparison);
+routeFinderForm.addEventListener('submit', findSmartRoute);
 buildComparisonOptions();
+buildSmartStopOptions();
 selectRoute(currentRoute);
 
 // ========================================
