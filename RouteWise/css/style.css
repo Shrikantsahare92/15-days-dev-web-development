@@ -530,3 +530,228 @@ footer { border-top: 1px solid var(--line); padding: 22px 0; }
     align-items: flex-start;
   }
 }
+
+/* Complete Journey Timeline */
+
+.journey-timeline {
+  background: var(--surface);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  padding: clamp(18px, 4vw, 34px);
+  margin: 34px 0;
+}
+
+.timeline-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.timeline-label {
+  color: var(--green);
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+}
+
+.timeline-heading h2 {
+  margin: 8px 0;
+  color: var(--ink);
+}
+
+.timeline-heading p {
+  color: var(--muted);
+  margin: 0;
+}
+
+.timeline-route-badge {
+  background: var(--badge-bg);
+  color: var(--timetable-text);
+  border: 1px solid var(--line);
+  border-radius: 30px;
+  padding: 9px 15px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.timeline-summary {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 26px;
+}
+
+.timeline-summary > div {
+  background: var(--timetable-bg);
+  color: var(--timetable-text);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.timeline-summary span {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.7px;
+}
+
+.timeline-summary strong {
+  font-size: 1.1rem;
+}
+
+.journey-timeline-list {
+  list-style: none;
+  margin: 24px 0 0;
+  padding: 0;
+  display: grid;
+  gap: 0;
+}
+
+.journey-timeline-list li {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 8px 16px;
+  padding: 18px 12px 18px 38px;
+  border-bottom: 1px solid var(--line);
+  background: transparent;
+  color: var(--ink);
+}
+
+.journey-timeline-list li::before {
+  content: '';
+  position: absolute;
+  left: 10px;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: var(--line);
+}
+
+.journey-timeline-list li::after {
+  content: '';
+  position: absolute;
+  left: 4px;
+  top: 24px;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--surface);
+  border: 3px solid var(--muted);
+  box-sizing: border-box;
+}
+
+.journey-timeline-list li:first-child::before {
+  top: 24px;
+}
+
+.journey-timeline-list li:last-child::before {
+  bottom: auto;
+  height: 24px;
+}
+
+.journey-stop-content {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.journey-stop-name {
+  color: var(--ink);
+  font-size: 1rem;
+}
+
+.journey-stop-time {
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.journey-stop-status {
+  justify-self: end;
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 6px 10px;
+  border-radius: 20px;
+  background: var(--badge-bg);
+  color: var(--muted-strong);
+}
+
+.journey-stop-gap {
+  grid-column: 1 / -1;
+  color: var(--muted);
+  font-size: 0.75rem;
+  padding-top: 3px;
+}
+
+.journey-stop--previous {
+  opacity: 0.65;
+}
+
+.journey-timeline-list li.journey-stop--previous::after {
+  border-color: var(--muted);
+}
+
+.journey-timeline-list li.journey-stop--pickup {
+  background: var(--mint);
+  border-radius: 12px;
+}
+
+.journey-timeline-list li.journey-stop--pickup::after {
+  background: var(--green);
+  border-color: var(--green);
+}
+
+.journey-stop--pickup .journey-stop-status {
+  background: var(--green);
+  color: white;
+}
+
+.journey-timeline-list li.journey-stop--upcoming::after {
+  border-color: var(--green);
+}
+
+.journey-timeline-list li.journey-stop--destination::after {
+  background: var(--green);
+  border-color: var(--green);
+}
+
+.journey-stop--destination .journey-stop-status {
+  background: var(--green);
+  color: white;
+}
+
+.timeline-note {
+  color: var(--muted);
+  font-size: 0.8rem;
+  margin: 20px 0 0;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+}
+
+@media (max-width: 600px) {
+  .timeline-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .timeline-summary {
+    grid-template-columns: 1fr;
+  }
+
+  .journey-timeline-list li {
+    padding-right: 6px;
+    gap: 8px;
+  }
+
+  .journey-stop-status {
+    font-size: 0.68rem;
+    padding: 5px 7px;
+  }
+}

@@ -1,6 +1,14 @@
 const routeList = document.querySelector('#routes');
 const pickup = document.querySelector('#pickup');
 const stopList = document.querySelector('#stops');
+
+// Complete Journey Timeline elements
+const timelineRoute = document.querySelector('#timeline-route');
+const timelinePickup = document.querySelector('#timeline-pickup');
+const timelineArrival = document.querySelector('#timeline-arrival');
+const timelineDuration = document.querySelector('#timeline-duration');
+const journeyTimelineList = document.querySelector('#journey-timeline-list');
+
 const compareStop = document.querySelector('#compare-stop');
 const comparisonResults = document.querySelector('#comparison-results');
 const smartStop = document.querySelector('#smart-stop');
@@ -29,6 +37,82 @@ function updateTrip() {
     row.classList.toggle('selected', position === index);
     row.classList.toggle('earlier', position < index);
   }
+  renderJourneyTimeline(index);
+}
+
+// Render the complete journey timeline.
+function renderJourneyTimeline(index) {
+  const { departure, stops } = currentRoute;
+  const lastIndex = stops.length - 1;
+  const lastOffset = stops[lastIndex][1];
+
+  // Update journey summary.
+  timelineRoute.textContent =
+    currentRoute.code + ' · ' + currentRoute.name;
+
+  timelinePickup.textContent = stops[index][0];
+
+  timelineArrival.textContent =
+    clock(departure + lastOffset) + ' AM';
+
+  timelineDuration.textContent =
+    (lastOffset - stops[index][1]) + ' min';
+
+  // Clear the previous timeline.
+  journeyTimelineList.replaceChildren();
+
+  // Display every stop in journey order.
+  stops.forEach(([name, offset], position) => {
+    const item = document.createElement('li');
+    item.className = 'journey-stop';
+
+    let status = '';
+
+    if (position < index) {
+      item.classList.add('journey-stop--previous');
+      status = 'Previous stop';
+    } else if (position === index) {
+      item.classList.add('journey-stop--pickup');
+      status = 'Your pickup';
+    } else if (position === lastIndex) {
+      item.classList.add('journey-stop--destination');
+      status = 'Campus destination';
+    } else {
+      item.classList.add('journey-stop--upcoming');
+      status = 'Upcoming stop';
+    }
+
+    const content = document.createElement('div');
+    content.className = 'journey-stop-content';
+
+    const stopName = document.createElement('strong');
+    stopName.className = 'journey-stop-name';
+    stopName.textContent = name;
+
+    const stopTime = document.createElement('span');
+    stopTime.className = 'journey-stop-time';
+    stopTime.textContent = clock(departure + offset) + ' AM';
+
+    const stopStatus = document.createElement('span');
+    stopStatus.className = 'journey-stop-status';
+    stopStatus.textContent = status;
+
+    content.append(stopName, stopTime);
+    item.append(content, stopStatus);
+
+    // Show travel time from the previous stop.
+    if (position > 0) {
+      const segmentDuration = offset - stops[position - 1][1];
+
+      const gap = document.createElement('span');
+      gap.className = 'journey-stop-gap';
+      gap.textContent = '+' + segmentDuration + ' min from previous stop';
+
+      item.append(gap);
+    }
+
+    journeyTimelineList.append(item);
+  });
 }
 
 function selectRoute(route) {

@@ -88,6 +88,42 @@
       <div id="route-finder-results" aria-live="polite"></div>
     </section>
 
+    <!-- Complete Journey Timeline -->
+    <section class="journey-timeline" aria-labelledby="timeline-title">
+      <div class="timeline-heading">
+        <div>
+          <span class="timeline-label">YOUR TRAVEL JOURNEY</span>
+          <h2 id="timeline-title">Complete Journey Timeline</h2>
+          <p>Track every scheduled stop from pickup to campus.</p>
+        </div>
+        <span class="timeline-route-badge" id="timeline-route"></span>
+      </div>
+
+      <div class="timeline-summary" aria-live="polite">
+        <div>
+          <span>YOUR PICKUP</span>
+          <strong id="timeline-pickup"></strong>
+        </div>
+        <div>
+          <span>CAMPUS ARRIVAL</span>
+          <strong id="timeline-arrival"></strong>
+        </div>
+        <div>
+          <span>REMAINING RIDE</span>
+          <strong id="timeline-duration"></strong>
+        </div>
+      </div>
+
+      <ol class="journey-timeline-list"
+          id="journey-timeline-list"
+          aria-label="Complete scheduled journey">
+      </ol>
+
+      <p class="timeline-note">
+        Scheduled journey information only. This is not live bus tracking.
+      </p>
+    </section>
+
     <!-- Journey Insights Dashboard -->
     <section class="insights" aria-labelledby="insights-title">
       <div class="insights-heading">
