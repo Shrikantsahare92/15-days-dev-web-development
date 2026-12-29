@@ -2,6 +2,17 @@ const routeList = document.querySelector('#routes');
 const pickup = document.querySelector('#pickup');
 const stopList = document.querySelector('#stops');
 
+// Share Your Journey elements
+const shareCode = document.querySelector('#share-code');
+const shareRoute = document.querySelector('#share-route');
+const sharePickup = document.querySelector('#share-pickup');
+const shareStart = document.querySelector('#share-start');
+const shareEnd = document.querySelector('#share-end');
+const shareDuration = document.querySelector('#share-duration');
+const shareButton = document.querySelector('#share-button');
+const copyButton = document.querySelector('#copy-button');
+const shareStatus = document.querySelector('#share-status');
+
 // Complete Journey Timeline elements
 const timelineRoute = document.querySelector('#timeline-route');
 const timelinePickup = document.querySelector('#timeline-pickup');
@@ -38,6 +49,26 @@ function updateTrip() {
     row.classList.toggle('earlier', position < index);
   }
   renderJourneyTimeline(index);
+  renderShareJourney(index);
+}
+
+// Render Share Your Journey details.
+function renderShareJourney(index) {
+  const { departure, stops } = currentRoute;
+  const lastIndex = stops.length - 1;
+
+  const pickupTime = departure + stops[index][1];
+  const arrivalTime = departure + stops[lastIndex][1];
+  const duration = arrivalTime - pickupTime;
+
+  shareCode.textContent = currentRoute.code;
+  shareRoute.textContent = currentRoute.name;
+  sharePickup.textContent = stops[index][0];
+
+  shareStart.textContent = clock(pickupTime) + ' AM';
+  shareEnd.textContent = clock(arrivalTime) + ' AM';
+
+  shareDuration.textContent = duration + ' min';
 }
 
 // Render the complete journey timeline.
@@ -115,7 +146,118 @@ function renderJourneyTimeline(index) {
   });
 }
 
-function selectRoute(route) {
+// Read the selected journey from the shared URL.
+function getInitialJourney() {
+  const params = new URLSearchParams(window.location.search);
+
+  const requestedRoute = routes.find(
+    route => route.code === params.get('route')
+  );
+
+  const route = requestedRoute || routes[0];
+
+  const rawStop = params.get('stop');
+  const stopIndex = rawStop === null ? 0 : Number(rawStop);
+
+  const validStop =
+    Number.isInteger(stopIndex) &&
+    stopIndex >= 0 &&
+    stopIndex < route.stops.length - 1;
+
+  return {
+    route,
+    pickupIndex: validStop ? stopIndex : 0
+  };
+}
+
+// Build a link for the currently selected journey.
+function buildShareUrl() {
+  const url = new URL(window.location.href);
+
+  url.searchParams.set('route', currentRoute.code);
+  url.searchParams.set('stop', String(pickup.selectedIndex));
+
+  url.hash = '';
+
+  return url.toString();
+}
+
+// Create a readable journey summary for sharing.
+function getJourneyShareText() {
+  const { departure, stops } = currentRoute;
+  const index = pickup.selectedIndex;
+  const lastIndex = stops.length - 1;
+
+  const pickupTime = clock(departure + stops[index][1]);
+  const arrivalTime = clock(departure + stops[lastIndex][1]);
+  const duration = stops[lastIndex][1] - stops[index][1];
+
+  return (
+    'RouteWise Journey\n' +
+    'Route: ' + currentRoute.code + ' - ' + currentRoute.name + '\n' +
+    'Pickup: ' + stops[index][0] + ' at ' + pickupTime + ' AM\n' +
+    'Destination: Campus Gate at ' + arrivalTime + ' AM\n' +
+    'Duration: ' + duration + ' min'
+  );
+}
+
+// Copy the selected journey link.
+async function copyJourneyLink() {
+  const url = buildShareUrl();
+
+  try {
+    if (navigator.clipboard && window.isSecureContext) {
+      await navigator.clipboard.writeText(url);
+    } else {
+      const textarea = document.createElement('textarea');
+      textarea.value = url;
+      textarea.style.position = 'fixed';
+      textarea.style.opacity = '0';
+
+      document.body.append(textarea);
+      textarea.select();
+
+      const copied = document.execCommand('copy');
+      textarea.remove();
+
+      if (!copied) {
+        throw new Error('Copy failed');
+      }
+    }
+
+    shareStatus.textContent = 'Journey link copied!';
+  } catch (error) {
+    shareStatus.textContent = 'Unable to copy link. Please try again.';
+  }
+}
+
+// Share the selected journey using the device's share options.
+async function shareJourney() {
+  const url = buildShareUrl();
+  const text = getJourneyShareText();
+
+  if (navigator.share) {
+    try {
+      await navigator.share({
+        title: 'RouteWise Journey',
+        text: text,
+        url: url
+      });
+
+      shareStatus.textContent = 'Journey shared successfully!';
+    } catch (error) {
+      if (error.name === 'AbortError') {
+        return;
+      }
+
+      await copyJourneyLink();
+    }
+  } else {
+    await copyJourneyLink();
+  }
+}
+
+function selectRoute(route, selectedPickupIndex = 0) {
   currentRoute = route;
   for (const button of routeList.children) {
     button.setAttribute('aria-pressed', button.value === route.code);
@@ -136,7 +278,14 @@ function selectRoute(route) {
     row.append(name, time);
     stopList.append(row);
   });
-  pickup.selectedIndex = 0;
+  const validPickupIndex =
+    Number.isInteger(selectedPickupIndex) &&
+    selectedPickupIndex >= 0 &&
+    selectedPickupIndex < pickup.options.length
+      ? selectedPickupIndex
+      : 0;
+
+  pickup.selectedIndex = validPickupIndex;
   updateTrip();
 }
 
@@ -349,11 +498,18 @@ function buildRouteList() {
 
 buildRouteList();
 pickup.addEventListener('change', updateTrip);
+shareButton.addEventListener('click', shareJourney);
+copyButton.addEventListener('click', copyJourneyLink);
 compareStop.addEventListener('change', renderComparison);
 routeFinderForm.addEventListener('submit', findSmartRoute);
 buildComparisonOptions();
 buildSmartStopOptions();
-selectRoute(currentRoute);
+const initialJourney = getInitialJourney();
+
+selectRoute(
+  initialJourney.route,
+  initialJourney.pickupIndex
+);
 
 // Journey Insights
 const journeyDurationList = document.querySelector('#journey-duration-list');

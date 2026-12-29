@@ -181,6 +181,57 @@
       </div>
     </section>
 
+    <!-- Share Your Journey -->
+    <section class="share-journey" aria-labelledby="share-title">
+      <div class="share-heading">
+        <div>
+          <small>TRAVEL TOGETHER</small>
+          <h2 id="share-title">Share Your Journey</h2>
+          <p>Share your selected bus route and pickup details with others.</p>
+        </div>
+        <span class="share-icon" aria-hidden="true">&#8599;</span>
+      </div>
+
+      <div class="journey-card" aria-live="polite">
+        <div class="journey-route">
+          <span class="badge" id="share-code">R1</span>
+          <div>
+            <strong id="share-route">Lakeside</strong>
+            <span>Campus shuttle</span>
+          </div>
+        </div>
+
+        <div class="journey-details">
+          <div>
+            <span>Pickup stop</span>
+            <strong id="share-pickup">Lake Road</strong>
+            <small id="share-start">7:15 AM</small>
+          </div>
+
+          <div class="journey-arrow" aria-hidden="true">&#8594;</div>
+
+          <div>
+            <span>Destination</span>
+            <strong>Campus Gate</strong>
+            <small id="share-end">7:55 AM</small>
+          </div>
+        </div>
+
+        <div class="journey-duration">
+          <span>Journey duration</span>
+          <strong id="share-duration">40 min</strong>
+        </div>
+      </div>
+
+      <div class="share-actions">
+        <button type="button" id="share-button">Share Journey</button>
+        <button type="button" id="copy-button">Copy Link</button>
+      </div>
+
+      <p id="share-status" class="share-status"
+         role="status" aria-live="polite"></p>
+    </section>
+
   </main>
   <footer>RouteWise · JIT ACM 15 Days Dev Challenge 2026<br>All locations and times are fictional. This demo shows scheduled times only.</footer>
 </body>
