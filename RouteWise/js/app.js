@@ -26,6 +26,15 @@ const smartStop = document.querySelector('#smart-stop');
 const desiredArrival = document.querySelector('#desired-arrival');
 const routeFinderForm = document.querySelector('#route-finder-form');
 const routeFinderResults = document.querySelector('#route-finder-results');
+
+// Recent Searches elements
+const recentSearchesList = document.querySelector('#recent-searches-list');
+const clearRecentSearchesButton = document.querySelector('#clear-recent-searches');
+
+const RECENT_SEARCHES_KEY = 'routewise-recent-searches';
+const MAX_RECENT_SEARCHES = 5;
+
+let isRestoringRecentSearch = false;
 let currentRoute = routes[0];
 
 // This timetable contains morning services only.
@@ -289,6 +298,149 @@ function selectRoute(route, selectedPickupIndex = 0) {
   updateTrip();
 }
 
+// Read and validate saved recent searches.
+function getRecentSearches() {
+  try {
+    const savedSearches = JSON.parse(
+      localStorage.getItem(RECENT_SEARCHES_KEY) || '[]'
+    );
+
+    if (!Array.isArray(savedSearches)) {
+      return [];
+    }
+
+    return savedSearches
+      .filter((item) => {
+        if (!item || typeof item !== 'object') {
+          return false;
+        }
+
+        const route = routes.find(
+          (route) => route.code === item.routeCode
+        );
+
+        return (
+          route &&
+          Number.isInteger(item.pickupIndex) &&
+          item.pickupIndex >= 0 &&
+          item.pickupIndex < route.stops.length - 1
+        );
+      })
+      .slice(0, MAX_RECENT_SEARCHES);
+  } catch (error) {
+    return [];
+  }
+}
+
+// Save the selected route and pickup stop.
+function saveRecentSearch(route, pickupIndex) {
+  if (isRestoringRecentSearch) {
+    return;
+  }
+
+  const searches = getRecentSearches();
+
+  const updatedSearches = searches.filter(
+    (item) =>
+      !(
+        item.routeCode === route.code &&
+        item.pickupIndex === pickupIndex
+      )
+  );
+
+  updatedSearches.unshift({
+    routeCode: route.code,
+    pickupIndex: pickupIndex
+  });
+
+  try {
+    localStorage.setItem(
+      RECENT_SEARCHES_KEY,
+      JSON.stringify(updatedSearches.slice(0, MAX_RECENT_SEARCHES))
+    );
+  } catch (error) {
+    // Keep RouteWise usable if browser storage is unavailable.
+  }
+
+  renderRecentSearches();
+}
+
+// Display saved recent searches.
+function renderRecentSearches() {
+  const searches = getRecentSearches();
+
+  recentSearchesList.replaceChildren();
+
+  if (searches.length === 0) {
+    const emptyMessage = document.createElement('p');
+    emptyMessage.className = 'recent-search-empty';
+    emptyMessage.textContent =
+      'No recent searches yet. Select a route to get started.';
+
+    recentSearchesList.append(emptyMessage);
+    return;
+  }
+
+  searches.forEach((item) => {
+    const route = routes.find(
+      (route) => route.code === item.routeCode
+    );
+
+    const card = document.createElement('article');
+    card.className = 'recent-search-item';
+
+    const info = document.createElement('div');
+    info.className = 'recent-search-info';
+
+    const routeName = document.createElement('strong');
+    routeName.textContent = route.code + ' · ' + route.name;
+
+    const pickupName = document.createElement('span');
+    pickupName.textContent =
+      'Pickup: ' + route.stops[item.pickupIndex][0];
+
+    const restoreButton = document.createElement('button');
+    restoreButton.type = 'button';
+    restoreButton.textContent = 'View Journey';
+    restoreButton.setAttribute(
+      'aria-label',
+      'View ' + route.code + ' from ' +
+      route.stops[item.pickupIndex][0]
+    );
+
+    restoreButton.addEventListener('click', () => {
+      restoreRecentSearch(route, item.pickupIndex);
+    });
+
+    info.append(routeName, pickupName);
+    card.append(info, restoreButton);
+
+    recentSearchesList.append(card);
+  });
+}
+
+// Restore a previously selected journey.
+function restoreRecentSearch(route, pickupIndex) {
+  isRestoringRecentSearch = true;
+
+  try {
+    selectRoute(route, pickupIndex);
+  } finally {
+    isRestoringRecentSearch = false;
+  }
+}
+
+// Remove all saved recent searches.
+function clearRecentSearches() {
+  try {
+    localStorage.removeItem(RECENT_SEARCHES_KEY);
+  } catch (error) {
+    // Keep the application usable if storage is unavailable.
+  }
+
+  renderRecentSearches();
+}
+
 // Find pickup stops that are served by at least two routes.
 function getCommonStops() {
   const stopRoutes = new Map();
@@ -491,15 +643,22 @@ function buildRouteList() {
     const summary = document.createElement('span');
     summary.textContent = route.stops.length + ' stops · ' + clock(route.departure) + ' AM';
     button.append(badge, name, summary);
-    button.addEventListener('click', () => selectRoute(route));
+    button.addEventListener('click', () => {
+      selectRoute(route);
+      saveRecentSearch(route, pickup.selectedIndex);
+    });
     routeList.append(button);
   }
 }
 
 buildRouteList();
-pickup.addEventListener('change', updateTrip);
+pickup.addEventListener('change', () => {
+  updateTrip();
+  saveRecentSearch(currentRoute, pickup.selectedIndex);
+});
 shareButton.addEventListener('click', shareJourney);
 copyButton.addEventListener('click', copyJourneyLink);
+clearRecentSearchesButton.addEventListener('click', clearRecentSearches);
 compareStop.addEventListener('change', renderComparison);
 routeFinderForm.addEventListener('submit', findSmartRoute);
 buildComparisonOptions();
@@ -510,6 +669,7 @@ selectRoute(
   initialJourney.route,
   initialJourney.pickupIndex
 );
+renderRecentSearches();
 
 // Journey Insights
 const journeyDurationList = document.querySelector('#journey-duration-list');

@@ -954,3 +954,124 @@ footer { border-top: 1px solid var(--line); padding: 22px 0; }
     width: 100%;
   }
 }
+
+/* Recent Searches */
+
+.recent-searches {
+  background: var(--surface);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  padding: clamp(18px, 4vw, 30px);
+  margin: 34px 0;
+}
+
+.recent-searches-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.recent-searches-heading p {
+  color: var(--muted);
+  font-size: 14px;
+  margin-top: 6px;
+}
+
+.clear-recent-searches {
+  display: block;
+  flex-shrink: 0;
+  padding: 10px 16px;
+  border-radius: 10px;
+  color: var(--ink);
+  background: var(--field-bg);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.clear-recent-searches:hover {
+  color: white;
+  background: #c0392b;
+  border-color: #c0392b;
+}
+
+.recent-searches-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr));
+  gap: 12px;
+}
+
+.recent-search-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-width: 0;
+  padding: 15px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--page-bg);
+}
+
+.recent-search-info {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+}
+
+.recent-search-info strong {
+  color: var(--ink);
+  font-size: 15px;
+  overflow-wrap: anywhere;
+}
+
+.recent-search-info span {
+  color: var(--muted);
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+
+.recent-search-item button {
+  display: block;
+  flex-shrink: 0;
+  padding: 9px 12px;
+  border-radius: 9px;
+  background: var(--mint);
+  color: var(--green);
+  font-size: 12px;
+  font-weight: 700;
+  text-align: center;
+}
+
+.recent-search-item button:hover {
+  background: var(--green);
+  color: white;
+}
+
+.recent-search-empty {
+  grid-column: 1 / -1;
+  padding: 22px;
+  border: 1px dashed var(--line);
+  border-radius: 14px;
+  color: var(--muted);
+  text-align: center;
+  font-size: 14px;
+}
+
+@media (max-width: 540px) {
+  .recent-searches-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .clear-recent-searches {
+    width: 100%;
+    text-align: center;
+  }
+
+  .recent-searches-list {
+    grid-template-columns: 1fr;
+  }
+}

@@ -51,6 +51,30 @@
         <ol id="stops"></ol>
       </section>
     </div>
+
+    <!-- Recent Searches -->
+    <section class="recent-searches" aria-labelledby="recent-searches-title">
+      <div class="recent-searches-heading">
+        <div>
+          <h2 id="recent-searches-title">Recent Searches</h2>
+          <p>Quickly revisit your recently selected routes and pickup stops.</p>
+        </div>
+
+        <button
+          type="button"
+          id="clear-recent-searches"
+          class="clear-recent-searches"
+        >
+          Clear History
+        </button>
+      </div>
+
+      <div
+        id="recent-searches-list"
+        class="recent-searches-list"
+        aria-live="polite"
+      ></div>
+    </section>
     <section class="comparison" aria-labelledby="comparison-title">
       <h2 id="comparison-title">Compare buses at your stop</h2>
       <p>Find buses that serve the same pickup stop and compare their timings.</p>
