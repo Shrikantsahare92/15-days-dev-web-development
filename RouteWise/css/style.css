@@ -255,7 +255,7 @@ footer { border-top: 1px solid var(--line); padding: 22px 0; }
 
 /* Smart Route Finder */
 .route-finder {
-  background: white;
+  background: var(--surface);
   border: 1px solid var(--line);
   border-radius: 18px;
   padding: clamp(18px, 3vw, 30px);
@@ -263,7 +263,7 @@ footer { border-top: 1px solid var(--line); padding: 22px 0; }
 }
 
 .route-finder > p {
-  color: #526876;
+  color: var(--muted);
   margin-top: 6px;
   max-width: 600px;
 }
@@ -286,7 +286,7 @@ footer { border-top: 1px solid var(--line); padding: 22px 0; }
   padding: 11px;
   border: 1px solid var(--line);
   border-radius: 10px;
-  background: white;
+  background: var(--field-bg);
   color: var(--ink);
   font: inherit;
 }
