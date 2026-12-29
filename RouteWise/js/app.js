@@ -271,6 +271,91 @@ buildComparisonOptions();
 buildSmartStopOptions();
 selectRoute(currentRoute);
 
+// Journey Insights
+const journeyDurationList = document.querySelector('#journey-duration-list');
+
+function buildJourneyInsights() {
+  const routeDurations = routes.map((route) => {
+    const firstPickup = route.stops[0];
+    const campus = route.stops[route.stops.length - 1];
+
+    return {
+      route,
+      duration: campus[1] - firstPickup[1]
+    };
+  });
+
+  const pickupStops = new Set(
+    routes.flatMap((route) =>
+      route.stops.slice(0, -1).map(([name]) => name)
+    )
+  );
+
+  const shortestRoute = routeDurations.reduce((shortest, current) =>
+    current.duration < shortest.duration ? current : shortest
+  );
+
+  const totalDuration = routeDurations.reduce(
+    (total, item) => total + item.duration,
+    0
+  );
+
+  const averageDuration = totalDuration / routeDurations.length;
+  const maxDuration = Math.max(
+    ...routeDurations.map((item) => item.duration)
+  );
+
+  document.querySelector('#stat-routes').textContent = routes.length;
+  document.querySelector('#stat-stops').textContent = pickupStops.size;
+
+  document.querySelector('#stat-shortest').textContent =
+    shortestRoute.duration + ' min';
+
+  document.querySelector('#stat-shortest-route').textContent =
+    shortestRoute.route.code + ' · ' + shortestRoute.route.name;
+
+  document.querySelector('#stat-average').textContent =
+    averageDuration.toFixed(1) + ' min';
+
+  journeyDurationList.replaceChildren();
+
+  for (const item of routeDurations) {
+    const row = document.createElement('div');
+    row.className = 'duration-item';
+
+    const label = document.createElement('div');
+    label.className = 'duration-route';
+    label.textContent = item.route.code;
+
+    const routeName = document.createElement('span');
+    routeName.textContent = item.route.name;
+    label.append(routeName);
+
+    const track = document.createElement('div');
+    track.className = 'duration-track';
+    track.setAttribute('role', 'img');
+    track.setAttribute(
+      'aria-label',
+      item.route.code + ' ' + item.route.name + ': ' +
+      item.duration + ' minutes'
+    );
+
+    const bar = document.createElement('div');
+    bar.className = 'duration-bar';
+    bar.style.width = (item.duration / maxDuration * 100) + '%';
+    track.append(bar);
+
+    const value = document.createElement('span');
+    value.className = 'duration-value';
+    value.textContent = item.duration + ' min';
+
+    row.append(label, track, value);
+    journeyDurationList.append(row);
+  }
+}
+
+buildJourneyInsights();
+
 // ========================================
 // Dark Mode Toggle
 // ========================================

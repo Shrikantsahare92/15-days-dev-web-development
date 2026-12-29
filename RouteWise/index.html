@@ -87,6 +87,64 @@
 
       <div id="route-finder-results" aria-live="polite"></div>
     </section>
+
+    <!-- Journey Insights Dashboard -->
+    <section class="insights" aria-labelledby="insights-title">
+      <div class="insights-heading">
+        <div>
+          <span class="insights-label">ROUTEWISE ANALYTICS</span>
+          <h2 id="insights-title">Journey Insights</h2>
+          <p>Your campus travel overview</p>
+        </div>
+      </div>
+
+      <!-- Summary Statistics -->
+      <div class="insights-stats" id="insights-stats" aria-live="polite">
+        <article class="insight-card">
+          <span class="insight-icon" aria-hidden="true">↗</span>
+          <p>Available Routes</p>
+          <strong id="stat-routes">—</strong>
+          <span>Scheduled routes</span>
+        </article>
+
+        <article class="insight-card">
+          <span class="insight-icon" aria-hidden="true">⌖</span>
+          <p>Pickup Stops</p>
+          <strong id="stat-stops">—</strong>
+          <span>Unique pickup locations</span>
+        </article>
+
+        <article class="insight-card">
+          <span class="insight-icon" aria-hidden="true">◷</span>
+          <p>Shortest Journey</p>
+          <strong id="stat-shortest">—</strong>
+          <span id="stat-shortest-route">Fastest route</span>
+        </article>
+
+        <article class="insight-card">
+          <span class="insight-icon" aria-hidden="true">◴</span>
+          <p>Average Journey</p>
+          <strong id="stat-average">—</strong>
+          <span>Across all routes</span>
+        </article>
+      </div>
+
+      <!-- Route-wise Journey Duration -->
+      <div class="journey-chart">
+        <div class="chart-heading">
+          <div>
+            <h3>Route-wise Journey Duration</h3>
+            <p>Travel time from the first stop to Campus Gate</p>
+          </div>
+          <span class="chart-unit">MINUTES</span>
+        </div>
+
+        <div id="journey-duration-list" class="journey-duration-list"
+             aria-label="Journey duration for each route">
+        </div>
+      </div>
+    </section>
+
   </main>
   <footer>RouteWise · JIT ACM 15 Days Dev Challenge 2026<br>All locations and times are fictional. This demo shows scheduled times only.</footer>
 </body>
