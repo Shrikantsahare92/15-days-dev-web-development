@@ -50,6 +50,33 @@
 
       <div id="comparison-results" aria-live="polite"></div>
     </section>
+    <section class="route-finder" aria-labelledby="finder-title">
+      <h2 id="finder-title">Smart Route Finder</h2>
+      <p>
+        Find the most suitable scheduled bus based on your
+        preferred campus arrival time.
+      </p>
+
+      <form id="route-finder-form">
+        <label for="smart-stop">Your pickup stop</label>
+        <select id="smart-stop" required>
+          <option value="">Choose your pickup stop</option>
+        </select>
+
+        <label for="desired-arrival">Preferred campus arrival time</label>
+        <input
+          type="time"
+          id="desired-arrival"
+          required
+        >
+
+        <button type="submit" class="find-button">
+          Find My Bus
+        </button>
+      </form>
+
+      <div id="route-finder-results" aria-live="polite"></div>
+    </section>
   </main>
   <footer>RouteWise · JIT ACM 15 Days Dev Challenge 2026<br>All locations and times are fictional. This demo shows scheduled times only.</footer>
 </body>
