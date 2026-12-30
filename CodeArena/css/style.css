@@ -35,7 +35,7 @@ header { background: var(--navigation); padding: 12px 18px; border-bottom: var(-
 .actions { margin-left: auto; }
 button {
   justify-content: center;
-  background: #212832;
+  background: var(--button-bg);
   border: var(--rule);
   font: 550 13px system-ui, sans-serif;
   min-height: 38px;
@@ -44,14 +44,14 @@ button {
   color: inherit;
   cursor: pointer;
 }
-button:hover { background: #303a48; }
+button:hover { background: var(--button-hover); }
 button img, h2 img { width: 17px; }
 #about, #refresh { background: transparent; border-color: transparent; padding-inline: 9px; }
 #about:hover, #refresh:hover { background: var(--border); }
-#run { color: #081c12; background: var(--run); border-color: transparent; padding-inline: 23px; font-weight: 750; }
-#run:hover { background: #4ade80; }
-:focus-visible { outline: 2px solid #8ac4ff; outline-offset: 2px; }
-#state, footer { color: #aab6c6; font-size: 12px; font-variant-numeric: tabular-nums; }
+#run { color: var(--run-text); background: var(--run); border-color: transparent; padding-inline: 23px; font-weight: 750; }
+#run:hover { background: var(--run-hover); }
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+#state, footer { color: var(--status-text); font-size: 12px; font-variant-numeric: tabular-nums; }
 #state::before, #local::before {
   content: "";
   display: inline-block;
@@ -68,6 +68,6 @@ footer { padding: 7px 18px; gap: 20px; background: var(--navigation); border-top
 #language { color: var(--accent); }
 dialog { width: min(410px, 92vw); background: var(--navigation); border: var(--rule); border-radius: 14px; color: inherit; padding: 24px; }
 dialog::backdrop { background: #0009; }
-dialog p { color: #c1cbda; }
+dialog p { color: var(--dialog-text); }
 dialog form { justify-content: flex-end; margin-top: 24px; }
-#accept { background: #205bb9; }
+#accept { background: var(--accept-bg); }

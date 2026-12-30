@@ -36,6 +36,7 @@ CodeArena keeps those inputs visible together on desktop and switches between th
 - Run the three sources in a sandboxed output frame. Refresh reruns the current editors and recreates the output state.
 - Rename and save a playground in the current browser. Reload the page to restore the saved source.
 - Reset the working copy to Palette Studio through a confirmation dialog. Use the information button for the keyboard and storage guide.
+- Switch between Dark and Light themes using the Theme button. The selected theme is saved separately in browser LocalStorage and restored on the next visit.
 
 ## Browser requirements and installation
 
@@ -62,7 +63,8 @@ In VS Code Explorer, right-click `index.html` and choose **Open with Live Server
 6. Interact with the rendered component. Press **Refresh** in the output toolbar to execute the latest editor values again. This restarts the component and leaves the source untouched.
 7. Press **Save** to replace the local snapshot with all three text values and the title. Save does not run code. Confirm **Saved locally** before leaving.
 8. Reload the page. Review the restored source, then press Run. Edits made since the last successful save are discarded by a reload.
-9. Press **Reset** to inspect the confirmation. Cancel or Escape leaves the workspace intact. Confirming replaces the working copy with the starter and runs it. Save again only if you want that version stored.
+9. Use the Theme button to switch between Dark and Light themes. Your selected theme will be remembered after reloading the page.
+10. Press **Reset** to inspect the confirmation. Cancel or Escape leaves the workspace intact. Confirming replaces the working copy with the starter and runs it. Save again only if you want that version stored.
 
 ### Keyboard controls
 
@@ -169,6 +171,8 @@ Empty source fields are valid. For example, a markup-only document can be saved 
 
 The loader checks that all four values are strings and the title is nonblank and within its length limit. Invalid data or inaccessible storage produces a warning and opens the starter. It does not automatically overwrite the previous entry. If saving fails, the editors retain their contents. Storage is local, unencrypted and shared with other scripts at the same origin. Clearing site data removes it.
 
+The selected theme is stored separately under `codearena.theme.v1`. It does not modify the playground data stored under `codearena.playground.v1`. The saved theme is restored when the page is reopened or reloaded. If theme storage is unavailable, the selected theme still works for the current session.
+
 ## Project structure
 
 ```text
@@ -235,6 +239,7 @@ CodeArena/
 | HTML / CSS / JavaScript | `#F97316` / `#38BDF8` / `#FACC15` |
 | Text / muted text | `#E6EDF3` / `#8B949E` |
 
+The application uses Dark Theme by default. Light Theme is available through the Theme button. Theme colors are managed through CSS custom properties in `variables.css`, with Light Theme overrides applied using `:root[data-theme="light"]`. The live preview remains independent of the application theme.
 Desktop uses three equal editor columns above the preview. Code is 14px monospace on a 23px line. At 1024px and below, the four panel controls switch between full-width views and editor text becomes 16px on a 25px line. The toolbar occupies two rows at 800px and below. Controls use a system sans-serif stack.
 
 ## Manual tests
@@ -260,6 +265,9 @@ Desktop uses three equal editor columns above the preview. Code is 14px monospac
 | Save with site storage blocked | Warning appears and code stays editable |
 | Inspect the preview frame in browser tools | Sandbox contains only allow-scripts and the preview policy precedes user markup |
 | Switch panels at 390px and 820px | One panel appears at a time and editor contents persist |
+| Theme toggle | Switch between Dark and Light themes | Both themes display correctly |
+| Theme persistence | Reload after selecting a theme | Selected theme is restored |
+| Playground preservation | Switch themes after saving code | Existing playground data remains unchanged |
 | Resize to 1366px | Three independent editor panels appear above Output |
 
 ## Troubleshooting

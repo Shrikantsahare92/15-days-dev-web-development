@@ -4,6 +4,46 @@ const titleField = byId('title');
 const tabs = document.querySelectorAll('[data-view]');
 const writers = {};
 let current = 'html';
+const themeStorageKey = 'codearena.theme.v1';
+
+function applyTheme(theme) {
+  const isLight = theme === 'light';
+  document.documentElement.dataset.theme = isLight ? 'light' : 'dark';
+
+  const toggle = byId('theme-toggle');
+  const nextTheme = isLight ? 'dark' : 'light';
+
+  toggle.setAttribute('aria-pressed', String(isLight));
+  toggle.setAttribute('aria-label', 'Switch to ' + nextTheme + ' theme');
+  toggle.title = 'Switch to ' + nextTheme + ' theme';
+}
+
+function initializeTheme() {
+  let savedTheme = 'dark';
+
+  try {
+    savedTheme = localStorage.getItem(themeStorageKey) === 'light'
+      ? 'light'
+      : 'dark';
+  } catch {
+    // Keep dark theme if storage is unavailable.
+  }
+
+  applyTheme(savedTheme);
+
+  byId('theme-toggle').addEventListener('click', () => {
+    const nextTheme =
+      document.documentElement.dataset.theme === 'light' ? 'dark' : 'light';
+
+    applyTheme(nextTheme);
+
+    try {
+      localStorage.setItem(themeStorageKey, nextTheme);
+    } catch {
+      // Theme still works for the current session.
+    }
+  });
+}
 
 function setSaveStatus(saved, detail) {
   document.body.classList.toggle('saved', saved);
@@ -89,6 +129,7 @@ matchMedia('(max-width: 1024px)').addEventListener('change', event => {
 });
 
 function start() {
+  initializeTheme();
   let saved = null;
   let error = false;
   try {
