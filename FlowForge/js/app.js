@@ -75,7 +75,33 @@ byId('library').querySelector('[data-close]').onclick = () => closePanel('left')
 byId('inspector').querySelector('[data-close]').onclick = () => closePanel('right');
 byId('shade').onclick = closeOverlay;
 document.addEventListener('keydown', event => {
-  if (event.key === 'Escape' && !byId('dialog').open) closeOverlay();
+  if (event.key === 'Escape' && !byId('dialog').open) {
+    closeOverlay();
+    return;
+  }
+
+  if (byId('dialog').open) return;
+
+  if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 's') {
+    event.preventDefault();
+    byId('save').click();
+    return;
+  }
+
+  if (event.key === 'Delete' || event.key === 'Backspace') {
+    const target = event.target;
+
+    if (target instanceof HTMLElement &&
+        (target.isContentEditable ||
+         target.closest('input, textarea, select, [contenteditable="true"]'))) {
+      return;
+    }
+
+    if (!selected) return;
+
+    event.preventDefault();
+    byId('delete').click();
+  }
 });
 function layout() {
   panels(!compact.matches, !compact.matches);

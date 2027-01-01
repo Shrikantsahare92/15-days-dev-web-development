@@ -62,6 +62,16 @@ In VS Code, right-click `index.html` in Explorer and choose **Open with Live Ser
 
 Use the information button for a quick guide. On compact screens, close a drawer with its close button, the shaded backdrop or Escape.
 
+### Keyboard shortcuts
+
+| Shortcut | Action |
+|---|---|
+| Ctrl + S (Windows/Linux) or Cmd + S (Mac) | Save the current diagram locally |
+| Delete or Backspace | Delete the selected element |
+| Escape | Close an open compact-screen drawer |
+
+Delete and Backspace shortcuts are ignored while typing in input fields, text areas or editable content.
+
 ## Example workflow
 
 Create a diagram called **Lab handover**. Arrange a Start / End block labelled “Start”, a Process called “Check equipment” and a Decision called “All present?” in a column. Put “Yes · Sign log” underneath and “No · Report item” to the right as two processes. Place a text annotation “Lab A” above the column. Give the reporting step a distinct fill and save. The footer should show six elements. Reload and check both outcomes.
