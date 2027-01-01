@@ -71,6 +71,12 @@ function closeOverlay() {
 
 byId('left').onclick = () => panels(byId('library').hidden, !compact.matches && !byId('inspector').hidden);
 byId('right').onclick = () => panels(!compact.matches && !byId('library').hidden, byId('inspector').hidden);
+byId('snap').onclick = () => {
+  const enabled = byId('snap').getAttribute('aria-pressed') !== 'true';
+
+  canvas.setSnap(enabled);
+  byId('snap').setAttribute('aria-pressed', String(enabled));
+};
 byId('library').querySelector('[data-close]').onclick = () => closePanel('left');
 byId('inspector').querySelector('[data-close]').onclick = () => closePanel('right');
 byId('shade').onclick = closeOverlay;

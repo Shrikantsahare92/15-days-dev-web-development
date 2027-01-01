@@ -33,7 +33,7 @@ FlowForge lets a student arrange steps on a shared visual surface, place alterna
 
 - Start a blank diagram, rename it or load the library checkout example.
 - Represent actions with process rectangles, conditions with diamonds, boundaries with rounded terminals and notes with text blocks.
-- Select an element, drag it within the canvas, inspect its coordinates, edit its label or fill and delete it.
+- Select and drag elements freely or enable optional 20px grid snapping for precise alignment. Inspect coordinates, edit labels or fills and delete elements.
 - Track the element count, current selection, canvas size and save state. Clear the canvas through a confirmation dialog.
 - Save a snapshot locally and restore it by reopening the same site in the same browser profile.
 
@@ -54,7 +54,7 @@ In VS Code, right-click `index.html` in Explorer and choose **Open with Live Ser
 
 1. Click the title in the top bar and enter a diagram name. A blank title becomes **Untitled diagram** when the field loses focus.
 2. Open **Shapes** if the library is closed. Click or tap a tile to place its shape near the centre of the visible canvas.
-3. Press a shape and drag from the point you grabbed. On a touchscreen, swipe on the blank canvas to scroll instead.
+3. Press a shape and drag from the point you grabbed. Use **Snap to grid** in the canvas toolbar to align shapes to the 20px grid, or turn it off for free movement. On a touchscreen, swipe on the blank canvas to scroll instead.
 4. Select a shape and open **Properties**. Change its label or choose a background colour. The inspector displays the upper-left X and Y coordinates in pixels.
 5. Click blank canvas to deselect. To remove an element, select it and use **Delete component**.
 6. Press **Save** and check for **Saved locally**. Refresh to reopen that snapshot.
@@ -197,12 +197,14 @@ The desktop shell uses a 64px header, 240px library and 280px inspector. The 160
 | Add all four tile types | Four distinct selectable shapes and an accurate count |
 | Click blank canvas | Outline disappears and inspector shows no selection |
 | Drag a shape from its corner | The grabbed point stays under the pointer |
+| Toggle Snap to grid and drag a shape | Enabled movement aligns X/Y coordinates to 20px increments; disabled movement remains free |
 | Scroll both axes and drag again | No jump caused by scrolling |
 | Drag a process past all edges | X stays within 0–1436 and Y within 0–1024 |
 | Cancel a drag or release outside the shape | Subsequent pointer movement leaves the item in place |
 | Enter a label such as `<b>Test</b>` | Literal characters appear without HTML formatting |
 | Choose a black background | Text switches to white |
 | Delete a selected shape | Count falls by one and selection clears |
+| Refresh after using Snap to grid | Saved coordinates remain intact and snapping returns to its default OFF state |
 | Rename, save and refresh | Title, labels, positions, fills and count return |
 | Select a saved shape without moving it | Saved indicator stays unchanged |
 | Edit and refresh without saving | The last saved version returns |

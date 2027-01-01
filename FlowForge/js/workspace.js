@@ -8,9 +8,17 @@ export function workspace(select, moved) {
   surface.style.width = board.width + 'px';
   surface.style.height = board.height + 'px';
   let drag = null;
+  let snapToGrid = false;
+  const gridSize = 20;
 
   function place(item, x, y) {
     const shape = shapes[item.type];
+
+    if (snapToGrid) {
+      x = Math.round(x / gridSize) * gridSize;
+      y = Math.round(y / gridSize) * gridSize;
+    }
+
     item.x = clamp(Math.round(x), board.width - shape.width);
     item.y = clamp(Math.round(y), board.height - shape.height);
   }
@@ -95,5 +103,14 @@ export function workspace(select, moved) {
     nodes.delete(item.id);
   }
 
-  return { insert, reset, highlight, remove, update: item => paint(nodes.get(item.id), item) };
+  return {
+    insert,
+    reset,
+    highlight,
+    remove,
+    setSnap: enabled => {
+      snapToGrid = enabled;
+    },
+    update: item => paint(nodes.get(item.id), item)
+  };
 }

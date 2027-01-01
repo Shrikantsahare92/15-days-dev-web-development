@@ -3,6 +3,11 @@
 .bar button { min-height: 34px; padding: 6px 10px; }
 .bar button[aria-expanded="true"] { color: var(--primary); background: var(--tint); border-color: transparent; }
 #right img { transform: rotate(180deg); }
+.bar #snap[aria-pressed="true"] {
+  color: var(--primary);
+  background: var(--tint);
+  border-color: transparent;
+}
 .stage { position: relative; flex: 1; min-height: 0; background: var(--bg); }
 #viewport { position: absolute; inset: 0; overflow: auto; overscroll-behavior: contain; }
 #viewport:focus-visible { outline-offset: -3px; }
