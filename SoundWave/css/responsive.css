@@ -122,7 +122,8 @@
     }
 
     .buttons,
-    .volume {
+    .volume,
+    .channel-mode {
         justify-content: center
     }
 

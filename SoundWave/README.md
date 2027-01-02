@@ -39,6 +39,7 @@ SoundWave connects a visual overview of the recording to playback. A higher sect
 | Control playback | Play, pause, restart from zero or stop and return to the start. |
 | Monitor progress | Compare the elapsed and total clocks with the playhead and darker played region. |
 | Control listening level | Adjust the output slider or toggle mute without changing the stored samples. |
+| Select stereo output | Choose Stereo Mix, Left Solo or Right Solo for stereo recordings. Mono recordings keep the channel selector disabled. |
 | End the session | Remove the recording to clear the transport, metadata and waveform. |
 
 ## Installation
@@ -73,9 +74,20 @@ For Live Server, open Extensions in VS Code, find **Live Server** by Ritwick Dey
 5. Press **Play**. The circular button changes to **Pause**. Pausing preserves the current position. Seeking during playback continues from the selected point. Seeking while paused holds the new position.
 6. Use **Restart playback** to play immediately from zero. **Stop** returns to zero and stays stopped. At a natural end, the clock remains at the duration until you play or seek again.
 7. Use **Mute** to silence output while the clock continues. Unmuting restores the slider setting. Moving the slider also clears mute. A zero setting still produces silence.
-8. Select **Remove audio** to release the recording. Importing another file with an accepted extension and nonzero size releases the previous recording before decoding the replacement.
+8. Use the **Output** selector to choose **Stereo Mix**, **Left Solo** or **Right Solo**. Solo mode plays the selected stereo channel through both output sides. Switching modes during playback preserves the current position. Mono recordings keep this selector disabled.
+9. Select **Remove audio** to release the recording. Importing another file with an accepted extension and nonzero size releases the previous recording before decoding the replacement.
 
 **Keyboard use.** Tab through controls. Use Enter or Space on buttons and the arrow keys on the volume slider. With the timeline focused, Left and Right seek by one second. Home moves to zero and End moves to the recording duration.
+
+## Manual testing
+
+- Import a stereo recording and confirm Stereo Mix is selected by default.
+- Select Left Solo and Right Solo and verify that only the selected channel is audible.
+- Switch output modes during playback and confirm the playback position is preserved.
+- Pause and resume playback in solo mode.
+- Import a mono recording and confirm the channel selector is disabled.
+- Remove a recording and import another stereo file. Confirm the selector resets to Stereo Mix.
+- Check the transport layout at desktop (1366px) and mobile (390px) viewport widths.
 
 ## Example inspection
 

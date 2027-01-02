@@ -61,6 +61,14 @@
       </div>
       <div class="transport">
         <div class="clock"><output id="elapsed">00:00.000</output><span>/</span><span id="total">00:00.000</span></div>
+        <div class="channel-mode">
+          <label for="channel-mode">Output</label>
+          <select id="channel-mode" aria-label="Audio channel output" disabled>
+            <option value="stereo">Stereo Mix</option>
+            <option value="left">Left Solo</option>
+            <option value="right">Right Solo</option>
+          </select>
+        </div>
         <div class="buttons">
           <button id="restart" title="Restart playback" aria-label="Restart playback" disabled><img src="assets/icons/restart.svg" alt=""></button>
           <button id="play" title="Play" aria-label="Play" disabled><img id="playIcon" src="assets/icons/play.svg" alt=""></button>

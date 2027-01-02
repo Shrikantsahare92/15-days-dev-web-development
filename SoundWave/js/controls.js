@@ -23,6 +23,8 @@
         const active = ['Playing', 'Starting'].includes(audio.state);
         el('state').textContent = audio.state;
         for (const id of ['play', 'restart', 'stop', 'mute', 'volume', 'remove']) el(id).disabled = !audio.buffer;
+        el('channel-mode').disabled = !audio.buffer || audio.buffer.numberOfChannels !== 2;
+        el('channel-mode').value = audio.channelMode;
         action('play', active ? 'pause' : 'play', active ? 'Pause' : 'Play');
         const duration = audio.buffer?.duration || 0;
         el('total').textContent = clock(duration);
@@ -32,6 +34,7 @@
     el('play').onclick = () => ['Playing', 'Starting'].includes(audio.state) ? audio.pause() : audio.play();
     el('restart').onclick = () => audio.play(0);
     el('stop').onclick = audio.stop;
+    el('channel-mode').onchange = () => audio.setChannelMode(el('channel-mode').value);
 
     function showVolume() {
         action('mute', audio.muted ? 'muted' : 'speaker', audio.muted ? 'Unmute' : 'Mute');
